@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light Theme - Clean & Modern */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --primary: 174 72% 56%;  /* Teal */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 217 91% 60%;  /* Blue */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 328 86% 70%;  /* Soft Pink */
+    --accent-foreground: 0 0% 100%;
+    
+    --muted: 214 32% 91%;
+    --muted-foreground: 220 9% 46%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 174 72% 56%;
+    
+    /* Custom tokens */
+    --gradient-start: 174 72% 56%;
+    --gradient-mid: 217 91% 60%;
+    --gradient-end: 328 86% 70%;
+    
+    --glow: 174 72% 56%;
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 214 32% 91% / 0.5;
+    
+    --particle-color: 174 72% 56%;
+    
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1);
+    --shadow-glow: 0 0 20px hsl(var(--glow) / 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Dark Theme - Cyberpunk Neon */
+    --background: 250 50% 6%;
+    --foreground: 210 40% 98%;
+    
+    --card: 250 40% 10%;
+    --card-foreground: 210 40% 98%;
+    
+    --primary: 189 94% 43%;  /* Cyan */
+    --primary-foreground: 250 50% 6%;
+    
+    --secondary: 271 81% 56%;  /* Purple */
+    --secondary-foreground: 210 40% 98%;
+    
+    --accent: 280 83% 65%;  /* Neon Violet */
+    --accent-foreground: 210 40% 98%;
+    
+    --muted: 250 30% 15%;
+    --muted-foreground: 217 33% 64%;
+    
+    --border: 250 30% 18%;
+    --input: 250 30% 15%;
+    --ring: 189 94% 43%;
+    
+    /* Custom tokens */
+    --gradient-start: 189 94% 43%;
+    --gradient-mid: 271 81% 56%;
+    --gradient-end: 280 83% 65%;
+    
+    --glow: 189 94% 43%;
+    --glass-bg: 250 40% 10% / 0.7;
+    --glass-border: 189 94% 43% / 0.3;
+    
+    --particle-color: 189 94% 43%;
+    
+    --shadow-sm: 0 1px 2px 0 hsl(189 94% 43% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(189 94% 43% / 0.4);
+    --shadow-lg: 0 10px 15px -3px hsl(189 94% 43% / 0.5);
+    --shadow-glow: 0 0 30px hsl(var(--glow) / 0.6);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-500;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+  
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)),
+      hsl(var(--gradient-mid)),
+      hsl(var(--gradient-end))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start) / 0.1),
+      hsl(var(--gradient-mid) / 0.1),
+      hsl(var(--gradient-end) / 0.1)
+    );
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .neon-border {
+    border: 2px solid hsl(var(--primary));
+    box-shadow: 
+      0 0 10px hsl(var(--primary) / 0.5),
+      inset 0 0 10px hsl(var(--primary) / 0.2);
+  }
+}
